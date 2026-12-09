@@ -10,6 +10,25 @@ stages:
 
 - template: templates/infra-scanstage.yml
 
+
+- stage: manualvalidation
+  pool: server
+  jobs:
+    - job: manualjob
+      steps:
+      - task: ManualValidation@1
+        inputs:
+          notifyUsers: 'sanjaykumar192295@gmail.com'
+          approvers: 'sanjaykumar120519@gmail.com'
+          instructions: 'provide approval1'
+      
+      - task: ManualValidation@1
+        inputs:
+          notifyUsers: 'sanjaykumar192295@gmail.com'
+          approvers: 'sanjaytanwar450@gmail.com'
+          instructions: 'provide approval2'
+      
+
 # ==========================================
 # Apply Stage
 # ==========================================
