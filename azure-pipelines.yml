@@ -12,6 +12,8 @@ stages:
 
 
 - stage: manualvalidation
+  dependsOn: SecurityScan
+  condition: succeeded()
   pool: server
   jobs:
     - job: manualjob
@@ -22,11 +24,6 @@ stages:
           approvers: 'sanjaykumar120519@gmail.com'
           instructions: 'provide approval1'
       
-      - task: ManualValidation@1
-        inputs:
-          notifyUsers: 'sanjaykumar192295@gmail.com'
-          approvers: 'sanjaytanwar450@gmail.com'
-          instructions: 'provide approval2'
       
 
 # ==========================================
@@ -34,7 +31,7 @@ stages:
 # ==========================================
 - stage: ApplyStage
   displayName: "Terraform Apply"
-  dependsOn: SecurityScan
+  dependsOn: manualvalidation
   condition: succeeded()
 
   jobs:
