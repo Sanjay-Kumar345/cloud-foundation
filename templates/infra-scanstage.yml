@@ -1,0 +1,36 @@
+stages:
+
+- stage: SecurityScan
+  displayName: "IaC Security Scan"
+  dependsOn: PlanStage
+  condition: succeeded()
+  jobs:
+
+  - job: TfLint
+    displayName: "Run TFLint"
+
+    steps:
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/Environment/UAT
+        tflint --init
+        tflint
+      displayName: "TFLint Scan"
+
+  - job: TfSec
+    displayName: "Run tfsec"
+
+    steps:
+    - script: |
+        cd $(System.DefaultWorkingDirectory)
+        tfsec .
+      displayName: "tfsec Scan"
+
+  - job: Gitleaks
+    displayName: "Run Gitleaks"
+
+    steps:
+    - script: |
+        gitleaks detect \
+        --source . \
+        --verbose
+      displayName: "Gitleaks Secret Scan"

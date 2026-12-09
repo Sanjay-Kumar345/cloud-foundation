@@ -1,0 +1,30 @@
+stages:
+
+- stage: PlanStage
+  displayName: "Terraform Plan"
+  dependsOn: ValidationStage
+  condition: succeeded()
+
+  jobs:
+    - job: PlanJob
+      displayName: "Run Terraform Plan"
+      steps:
+        - task: TerraformTask@5
+          displayName: "Terraform Init"
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/UAT'
+            backendServiceArm: 'test-svc'
+            backendAzureRmResourceGroupName: 'test-rg'
+            backendAzureRmStorageAccountName: 'alphastrg567'
+            backendAzureRmContainerName: 'test-container'
+            backendAzureRmKey: 'infra.tfstate'
+
+        - task: TerraformTask@5
+          displayName: "Terraform Plan"
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/UAT'
+            environmentServiceNameAzureRM: 'test-svc'
