@@ -1,4 +1,8 @@
 output "rg-resource" {
-    value = azurerm_resource_group.cloudrgs.name
+    value = {
+        for rg, key in azurerm_resource_group.cloudrgs :
+        key => rg.name
+          
+    }
   
 }
