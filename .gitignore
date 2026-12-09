@@ -1,0 +1,27 @@
+# ==========================
+# Terraform
+# ==========================
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Terraform plan files
+*.tfplan
+plan.out
+
+# Terraform variables
+
+
+
+# Terraform override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform lock file
+# Uncomment if you don't want to track provider versions
+# .terraform.lock.hcl
+
