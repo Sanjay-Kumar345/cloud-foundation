@@ -3,7 +3,8 @@ resource "azurerm_resource_group" "cloudrgs" {
     name     = each.value.name
     location = each.value.location
     tags = {
-        environment = "UAT"
+        environment = each.value.tags.environment
+
     }
   
 }
