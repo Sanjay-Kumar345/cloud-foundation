@@ -54,21 +54,15 @@ stages:
 
   jobs:
   - job: Infracost
+    displayName: "Run Infracost"
 
     steps:
     - checkout: self
 
     - bash: |
-        infracost --version
+        infracost version
 
-        if [ -z "$INFRACOST_CLI_AUTHENTICATION_TOKEN" ]; then
-          echo "Token not found"
-          exit 1
-        fi
-
-        echo "Token found"
-
-        infracost scan --path .
+        infracost scan .
       displayName: "Run Infracost"
       env:
         INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
