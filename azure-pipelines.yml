@@ -15,7 +15,7 @@ parameters:
       - PROD
 
 variables:
-  - group: infra-cost-variable
+  - group: INFRACOST_CLI_AUTHENTICATION_TOKEN
 
 stages:
 
@@ -49,6 +49,7 @@ stages:
 # Infrastructure Cost Analysis
 # ==========================================
 
+
 - stage: CostAnalysis
   displayName: "Infrastructure Cost Analysis"
   dependsOn: []
@@ -69,10 +70,13 @@ stages:
         fi
 
         infracost version
+        infracost auth whoami
         infracost scan .
       displayName: "Run Infracost"
+
       env:
-        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
+        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_CLI_AUTHENTICATION_TOKEN)
+
 
 
 # ==========================================
