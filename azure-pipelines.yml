@@ -16,6 +16,13 @@ parameters:
 variables:
   - group: infra-cost-variable
 
+  - name: sanjay
+    value: $(INFRACOST_API_KEY)
+
+  
+
+  
+
 stages:
 
 # ==========================================
@@ -65,7 +72,7 @@ stages:
         infracost scan .
       displayName: "Run Infracost"
       env:
-        INFRACOST_CLI_AUTHENTICATION_TOKEN: ico-OpQfvRfYJeXAfPM07HJhGvrN4WCg3Raw
+        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(sanjay)
 
 # ==========================================
 # Terraform Apply
