@@ -70,7 +70,6 @@ stages:
         infracost version
 
         infracost scan .
-        gitleaks detect --source . --exit-code 0
       displayName: "Run Infracost"
       env:
         INFRACOST_CLI_AUTHENTICATION_TOKEN: $(sanjay)
