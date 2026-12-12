@@ -59,12 +59,19 @@ stages:
     - checkout: self
 
     - bash: |
-        export INFRACOST_API_KEY=$(INFRACOST_API_KEY)
+        infracost --version
 
-        infracost breakdown \
-          --path . \
-          --format table
+        if [ -z "$INFRACOST_CLI_AUTHENTICATION_TOKEN" ]; then
+          echo "Token not found"
+          exit 1
+        fi
+
+        echo "Token found"
+
+        infracost scan --path .
       displayName: "Run Infracost"
+      env:
+        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
 
 # ==========================================
 # Terraform Apply
