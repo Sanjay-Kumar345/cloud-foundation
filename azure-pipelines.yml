@@ -1,7 +1,8 @@
 trigger:
   - main
 
-pool: skyline-agent
+pool:
+  name: skyline-agent
 
 parameters:
   - name: environment
@@ -15,13 +16,6 @@ parameters:
 
 variables:
   - group: infra-cost-variable
-
-  - name: sanjay
-    value: $(INFRACOST_API_KEY)
-
-  
-
-  
 
 stages:
 
@@ -52,12 +46,12 @@ stages:
 - template: templates/manual-validation.yml
 
 # ==========================================
-# Test Infracost Variable
+# Infrastructure Cost Analysis
 # ==========================================
 - stage: CostAnalysis
+  displayName: "Infrastructure Cost Analysis"
   dependsOn:
     - manualvalidation
-  displayName: "Infrastructure Cost Analysis"
 
   jobs:
   - job: Infracost
@@ -67,26 +61,31 @@ stages:
     - checkout: self
 
     - bash: |
+        echo "Token Length: ${#INFRACOST_CLI_AUTHENTICATION_TOKEN}"
+
+        if [ -z "$INFRACOST_CLI_AUTHENTICATION_TOKEN" ]; then
+          echo "ERROR: Token is empty"
+          exit 1
+        fi
+
         infracost version
 
         infracost scan .
       displayName: "Run Infracost"
       env:
-        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(sanjay)
+        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
 
 # ==========================================
 # Terraform Apply
 # ==========================================
 - stage: ApplyStage
   displayName: "Terraform Apply"
-
   dependsOn:
-    - costanalysis
+    - CostAnalysis
 
   condition: succeeded()
 
   jobs:
-
   - job: ApplyJob
     displayName: "Run Terraform Apply"
 
