@@ -48,10 +48,10 @@ stages:
 # ==========================================
 # Infrastructure Cost Analysis
 # ==========================================
+
 - stage: CostAnalysis
   displayName: "Infrastructure Cost Analysis"
-  dependsOn:
-    - manualvalidation
+  dependsOn: []
 
   jobs:
   - job: Infracost
@@ -61,7 +61,7 @@ stages:
     - checkout: self
 
     - bash: |
-        echo "Token Length: ${#INFRACOST_CLI_AUTHENTICATION_TOKEN}"
+        echo "Checking Infracost authentication..."
 
         if [ -z "$INFRACOST_CLI_AUTHENTICATION_TOKEN" ]; then
           echo "ERROR: Token is empty"
@@ -69,11 +69,11 @@ stages:
         fi
 
         infracost version
-
         infracost scan .
       displayName: "Run Infracost"
       env:
         INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
+
 
 # ==========================================
 # Terraform Apply
