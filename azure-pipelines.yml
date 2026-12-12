@@ -65,7 +65,7 @@ stages:
         infracost scan .
       displayName: "Run Infracost"
       env:
-        INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_API_KEY)
+        INFRACOST_CLI_AUTHENTICATION_TOKEN: ico-OpQfvRfYJeXAfPM07HJhGvrN4WCg3Raw
 
 # ==========================================
 # Terraform Apply
