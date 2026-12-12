@@ -47,22 +47,22 @@ stages:
 # ==========================================
 # Test Infracost Variable
 # ==========================================
-- stage: TestCostVariable
-  displayName: "Test Infracost Variable"
+- stage: CostAnalysis
+  displayName: "Infrastructure Cost Analysis"
 
   jobs:
-  - job: Test
+  - job: Infracost
 
     steps:
+    - checkout: self
+
     - bash: |
-        if [ -n "$INFRACOST_API_KEY" ]; then
-          echo "✅ API KEY FOUND"
-        else
-          echo "❌ API KEY NOT FOUND"
-          exit 1
-        fi
-      env:
-        INFRACOST_API_KEY: $(INFRACOST_API_KEY)
+        export INFRACOST_API_KEY=$(INFRACOST_API_KEY)
+
+        infracost breakdown \
+          --path . \
+          --format table
+      displayName: "Run Infracost"
 
 # ==========================================
 # Terraform Apply
