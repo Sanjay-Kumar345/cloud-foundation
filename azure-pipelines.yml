@@ -1,78 +1,105 @@
 trigger:
   - main
 
+pool: skyline-agent
+
 parameters:
   - name: environment
-    type: string
     displayName: Select Environment
-    default: "UAT"
+    type: string
+    default: UAT
     values:
       - UAT
       - QA
       - PROD
 
-pool: skyline-agent
-
 variables:
-  environment: ${{ parameters.environment }}
   - group: infra-cost-variable
 
-
 stages:
+
+# ==========================================
+# Terraform Init
+# ==========================================
 - template: templates/infra-initstage.yml
+  parameters:
+    environment: ${{ parameters.environment }}
 
+# ==========================================
+# Terraform Plan
+# ==========================================
 - template: templates/infra-planstage.yml
+  parameters:
+    environment: ${{ parameters.environment }}
 
+# ==========================================
+# Security Scan
+# ==========================================
 - template: templates/infra-scanstage.yml
+  parameters:
+    environment: ${{ parameters.environment }}
 
-
+# ==========================================
+# Manual Validation
+# ==========================================
 - template: templates/manual-validation.yml
 
-
+# ==========================================
+# Test Infracost Variable
+# ==========================================
 - stage: TestCostVariable
+  displayName: "Test Infracost Variable"
+
   jobs:
   - job: Test
 
     steps:
     - bash: |
         if [ -n "$INFRACOST_API_KEY" ]; then
-          echo "API KEY FOUND"
+          echo "✅ API KEY FOUND"
         else
-          echo "API KEY NOT FOUND"
+          echo "❌ API KEY NOT FOUND"
+          exit 1
         fi
       env:
         INFRACOST_API_KEY: $(INFRACOST_API_KEY)
 
 # ==========================================
-# Apply Stage
+# Terraform Apply
 # ==========================================
 - stage: ApplyStage
   displayName: "Terraform Apply"
-  dependsOn: manualvalidation
+
+  dependsOn:
+    - ManualValidation
+    - TestCostVariable
+
   condition: succeeded()
 
   jobs:
-    - job: ApplyJob
-      displayName: "Run Terraform Apply"
 
-      steps:
-        - task: TerraformTask@5
-          displayName: "Terraform Init"
-          inputs:
-            provider: 'azurerm'
-            command: 'init'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
-            backendServiceArm: 'test-svc'
-            backendAzureRmResourceGroupName: 'test-rg'
-            backendAzureRmStorageAccountName: 'alphastrg567'
-            backendAzureRmContainerName: 'test-container'
-            backendAzureRmKey: 'infra.tfstate'
+  - job: ApplyJob
+    displayName: "Run Terraform Apply"
 
-        - task: TerraformTask@5
-          displayName: "Terraform Apply"
-          inputs:
-            provider: 'azurerm'
-            command: 'apply'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
-            environmentServiceNameAzureRM: 'test-svc'
-            commandOptions: '-auto-approve'
+    steps:
+
+    - task: TerraformTask@5
+      displayName: "Terraform Init"
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
+        backendServiceArm: 'test-svc'
+        backendAzureRmResourceGroupName: 'test-rg'
+        backendAzureRmStorageAccountName: 'alphastrg5671792'
+        backendAzureRmContainerName: 'test-container'
+        backendAzureRmKey: '${{ parameters.environment }}/infra.tfstate'
+
+    - task: TerraformTask@5
+      displayName: "Terraform Apply"
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
+        environmentServiceNameAzureRM: 'test-svc'
+        commandOptions: '-auto-approve'

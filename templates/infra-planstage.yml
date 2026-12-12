@@ -17,7 +17,7 @@ stages:
             workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
             backendServiceArm: 'test-svc'
             backendAzureRmResourceGroupName: 'test-rg'
-            backendAzureRmStorageAccountName: 'alphastrg567'
+            backendAzureRmStorageAccountName: 'alphastrg5671792'
             backendAzureRmContainerName: 'test-container'
             backendAzureRmKey: 'infra.tfstate'
 
