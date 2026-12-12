@@ -11,7 +11,7 @@ stages:
 
     steps:
     - script: |
-        cd $(System.DefaultWorkingDirectory)/Environment/UAT
+        cd $(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}
         tflint --init
         tflint
       displayName: "TFLint Scan"
@@ -21,7 +21,7 @@ stages:
 
     steps:
     - script: |
-        cd $(System.DefaultWorkingDirectory)
+        cd $(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}
         tfsec .
       displayName: "tfsec Scan"
 

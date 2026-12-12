@@ -1,7 +1,22 @@
 trigger:
   - main
 
+parameters:
+  - name: environment
+    type: string
+    displayName: Select Environment
+    default: "UAT"
+    values:
+      - UAT
+      - QA
+      - PROD
+
 pool: skyline-agent
+
+variables:
+  environment: ${{ parameters.environment }}
+  - group: infra-cost-variable
+
 
 stages:
 - template: templates/infra-initstage.yml
@@ -12,6 +27,21 @@ stages:
 
 
 - template: templates/manual-validation.yml
+
+
+- stage: TestCostVariable
+  jobs:
+  - job: Test
+
+    steps:
+    - bash: |
+        if [ -n "$INFRACOST_API_KEY" ]; then
+          echo "API KEY FOUND"
+        else
+          echo "API KEY NOT FOUND"
+        fi
+      env:
+        INFRACOST_API_KEY: $(INFRACOST_API_KEY)
 
 # ==========================================
 # Apply Stage
@@ -31,7 +61,7 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/UAT'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
             backendServiceArm: 'test-svc'
             backendAzureRmResourceGroupName: 'test-rg'
             backendAzureRmStorageAccountName: 'alphastrg567'
@@ -43,6 +73,6 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'apply'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/UAT'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
             environmentServiceNameAzureRM: 'test-svc'
             commandOptions: '-auto-approve'

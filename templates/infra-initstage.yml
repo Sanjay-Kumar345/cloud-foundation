@@ -11,7 +11,7 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/UAT'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
             backendServiceArm: 'test-svc'
             backendAzureRmResourceGroupName: 'test-rg'
             backendAzureRmStorageAccountName: 'alphastrg567'
