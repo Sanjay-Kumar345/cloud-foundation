@@ -48,11 +48,13 @@ stages:
 # ==========================================
 # Infrastructure Cost Analysis
 # ==========================================
-
-
 - stage: CostAnalysis
   displayName: "Infrastructure Cost Analysis"
-  dependsOn: []
+  dependsOn: 
+  - manualvalidation
+
+  variables:
+  - group: INFRACOST_CLI_AUTHENTICATION_TOKEN
 
   jobs:
   - job: Infracost
@@ -62,20 +64,24 @@ stages:
     - checkout: self
 
     - bash: |
-        echo "Checking Infracost authentication..."
+        echo "Starting Infrastructure Cost Analysis..."
 
         if [ -z "$INFRACOST_CLI_AUTHENTICATION_TOKEN" ]; then
-          echo "ERROR: Token is empty"
+          echo "ERROR: Infracost token is empty"
           exit 1
         fi
 
+        echo "Infracost authentication token detected."
+
         infracost version
-        infracost auth whoami
+
         infracost scan .
+
       displayName: "Run Infracost"
 
       env:
         INFRACOST_CLI_AUTHENTICATION_TOKEN: $(INFRACOST_CLI_AUTHENTICATION_TOKEN)
+
 
 
 
