@@ -48,6 +48,8 @@ stages:
 # Test Infracost Variable
 # ==========================================
 - stage: CostAnalysis
+  dependsOn:
+    - manualvalidation
   displayName: "Infrastructure Cost Analysis"
 
   jobs:
@@ -71,8 +73,7 @@ stages:
   displayName: "Terraform Apply"
 
   dependsOn:
-    - ManualValidation
-    - TestCostVariable
+    - costanalysis
 
   condition: succeeded()
 
