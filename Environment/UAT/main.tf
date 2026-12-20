@@ -28,6 +28,11 @@ module "vnet-module" {
   }
 }
 
+resource "tls_private_key" "vm_ssh" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
 module "vm-module" {
   source = "../../Modules/azurerm_vm"
 
@@ -40,7 +45,7 @@ module "vm-module" {
       subnet_id            = module.vnet-module.subnet_ids[vm.subnet_key]
       size                 = vm.size
       admin_username       = vm.admin_username
-      admin_ssh_public_key = var.admin_ssh_public_key
+      admin_ssh_public_key = tls_private_key.vm_ssh.public_key_openssh
       tags                 = vm.tags
     }
   }

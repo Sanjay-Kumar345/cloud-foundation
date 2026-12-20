@@ -40,7 +40,3 @@ variable "vm-config" {
   }))
 }
 
-variable "admin_ssh_public_key" {
-  description = "SSH public key used for Linux VM authentication (pass via TF_VAR_admin_ssh_public_key or terraform.tfvars)"
-  type        = string
-}

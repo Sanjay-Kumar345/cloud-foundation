@@ -21,3 +21,10 @@ output "vm_public_ips" {
 output "vm_private_ips" {
   value = module.vm-module.vm_private_ips
 }
+
+output "vm_ssh_private_key" {
+  description = "Auto-generated SSH private key for UAT VMs"
+  value       = tls_private_key.vm_ssh.private_key_pem
+  sensitive   = true
+}
+

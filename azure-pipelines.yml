@@ -120,4 +120,4 @@ stages:
         command: 'apply'
         workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
         environmentServiceNameAzureRM: 'test-svc'
-        commandOptions: '-auto-approve'
+        commandOptions: '-auto-approve -input=false'

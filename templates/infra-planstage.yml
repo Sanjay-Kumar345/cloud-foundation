@@ -28,3 +28,4 @@ stages:
             command: 'plan'
             workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
             environmentServiceNameAzureRM: 'test-svc'
+            commandOptions: '-input=false'
