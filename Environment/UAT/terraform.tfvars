@@ -29,14 +29,27 @@ subnet-config = {
   }
 }
 
+kv-config = {
+  kv1 = {
+    name                     = "alpha-kv-uat-5671792"
+    location                 = "West US"
+    rg_key                   = "rg1"
+    purge_protection_enabled = false
+    admin_username           = "azureuser"
+    tags = {
+      environment = "UAT"
+    }
+  }
+}
+
 vm-config = {
   vm1 = {
-    name           = "alpha-cloud-uat-vm"
-    location       = "West US"
-    rg_key         = "rg1"
-    subnet_key     = "subnet1"
-    size           = "Standard_D2alds_v6"
-    admin_username = "azureuser"
+    name       = "alpha-cloud-uat-vm"
+    location   = "West US"
+    rg_key     = "rg1"
+    subnet_key = "subnet1"
+    kv_key     = "kv1"
+    size       = "Standard_D2alds_v6"
     tags = {
       environment = "UAT"
     }

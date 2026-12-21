@@ -50,21 +50,18 @@ resource "azurerm_network_interface_security_group_association" "nic_nsg" {
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
-  for_each                        = var.vms
-  name                            = each.value.name
-  resource_group_name             = each.value.resource_group_name
-  location                        = each.value.location
-  size                            = each.value.size
-  disk_controller_type            = each.value.disk_controller_type
-  admin_username                  = each.value.admin_username
-  disable_password_authentication = true
+  for_each             = var.vms
+  name                 = each.value.name
+  resource_group_name  = each.value.resource_group_name
+  location             = each.value.location
+  size                 = each.value.size
+  disk_controller_type = each.value.disk_controller_type
+  admin_username       = each.value.admin_username
+  admin_password       = each.value.admin_password
+  #tfsec:ignore:azure-compute-disable-password-authentication
+  disable_password_authentication = false
   network_interface_ids           = [azurerm_network_interface.nic[each.key].id]
   tags                            = each.value.tags
-
-  admin_ssh_key {
-    username   = each.value.admin_username
-    public_key = each.value.admin_ssh_public_key
-  }
 
   os_disk {
     caching              = "ReadWrite"

@@ -28,9 +28,20 @@ module "vnet-module" {
   }
 }
 
-resource "tls_private_key" "vm_ssh" {
-  algorithm = "RSA"
-  rsa_bits  = 4096
+module "kv-module" {
+  source = "../../Modules/azurerm_key_vault"
+
+  key_vaults = {
+    for key, kv in var.kv-config :
+    key => {
+      name                     = kv.name
+      location                 = kv.location
+      resource_group_name      = module.rg-module.rg-resource[kv.rg_key]
+      purge_protection_enabled = kv.purge_protection_enabled
+      admin_username           = kv.admin_username
+      tags                     = kv.tags
+    }
+  }
 }
 
 module "vm-module" {
@@ -39,14 +50,14 @@ module "vm-module" {
   vms = {
     for key, vm in var.vm-config :
     key => {
-      name                 = vm.name
-      location             = vm.location
-      resource_group_name  = module.rg-module.rg-resource[vm.rg_key]
-      subnet_id            = module.vnet-module.subnet_ids[vm.subnet_key]
-      size                 = vm.size
-      admin_username       = vm.admin_username
-      admin_ssh_public_key = tls_private_key.vm_ssh.public_key_openssh
-      tags                 = vm.tags
+      name                = vm.name
+      location            = vm.location
+      resource_group_name = module.rg-module.rg-resource[vm.rg_key]
+      subnet_id           = module.vnet-module.subnet_ids[vm.subnet_key]
+      size                = vm.size
+      admin_username      = module.kv-module.vm_admin_usernames[vm.kv_key]
+      admin_password      = module.kv-module.vm_admin_passwords[vm.kv_key]
+      tags                = vm.tags
     }
   }
 }

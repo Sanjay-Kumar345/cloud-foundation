@@ -8,7 +8,7 @@ variable "vms" {
     size                       = optional(string, "Standard_D2alds_v6")
     disk_controller_type       = optional(string, "NVMe")
     admin_username             = optional(string, "azureuser")
-    admin_ssh_public_key       = string
+    admin_password             = string
     http_source_address_prefix = optional(string, "Internet")
     image_publisher            = optional(string, "Canonical")
     image_offer                = optional(string, "0001-com-ubuntu-server-jammy")

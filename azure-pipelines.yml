@@ -121,3 +121,23 @@ stages:
         workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/${{ parameters.environment }}'
         environmentServiceNameAzureRM: 'test-svc'
         commandOptions: '-auto-approve -input=false'
+
+    - task: AzureKeyVault@2
+      displayName: "Fetch VM Credentials from Key Vault"
+      inputs:
+        azureSubscription: 'test-svc'
+        KeyVaultName: 'alpha-kv-${{ lower(parameters.environment) }}-5671792'
+        SecretsFilter: 'vm-admin-username,vm-admin-password'
+        RunAsPreJob: false
+
+    - bash: |
+        set -e
+        if [ -z "$VM_ADMIN_USERNAME" ] || [ -z "$VM_ADMIN_PASSWORD" ]; then
+          echo "ERROR: One or more VM secrets were not fetched from Key Vault."
+          exit 1
+        fi
+        echo "Successfully fetched vm-admin-username and vm-admin-password from alpha-kv-${{ lower(parameters.environment) }}-5671792."
+      displayName: "Verify Key Vault Secrets Loaded"
+      env:
+        VM_ADMIN_USERNAME: $(vm-admin-username)
+        VM_ADMIN_PASSWORD: $(vm-admin-password)

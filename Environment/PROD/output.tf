@@ -22,8 +22,10 @@ output "vm_private_ips" {
   value = module.vm-module.vm_private_ips
 }
 
-output "vm_ssh_private_key" {
-  description = "Auto-generated SSH private key for PROD VMs"
-  value       = tls_private_key.vm_ssh.private_key_pem
-  sensitive   = true
+output "key_vault_names" {
+  value = module.kv-module.key_vault_names
+}
+
+output "key_vault_uris" {
+  value = module.kv-module.key_vault_uris
 }

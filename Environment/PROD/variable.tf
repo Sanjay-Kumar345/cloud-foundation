@@ -27,15 +27,27 @@ variable "subnet-config" {
   }))
 }
 
+variable "kv-config" {
+  description = "Map of Azure Key Vaults for PROD"
+  type = map(object({
+    name                     = string
+    location                 = string
+    rg_key                   = string
+    purge_protection_enabled = optional(bool, false)
+    admin_username           = optional(string, "azureuser")
+    tags                     = optional(map(string), {})
+  }))
+}
+
 variable "vm-config" {
   description = "Map of Linux VMs for PROD"
   type = map(object({
-    name           = string
-    location       = string
-    rg_key         = string
-    subnet_key     = string
-    size           = optional(string, "Standard_D2alds_v6")
-    admin_username = optional(string, "azureuser")
-    tags           = optional(map(string), {})
+    name       = string
+    location   = string
+    rg_key     = string
+    subnet_key = string
+    kv_key     = string
+    size       = optional(string, "Standard_D2alds_v6")
+    tags       = optional(map(string), {})
   }))
 }
