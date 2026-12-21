@@ -1,11 +1,45 @@
 rg-name = {
-    rg1 = {
-        name     = "alpha-cloud-rg-QA"
-        location = "East US"
-        tags     = {
-            environment = "QA"
-        }
-           
+  rg1 = {
+    name     = "alpha-cloud-rg-QA"
+    location = "East US"
+    tags = {
+      environment = "QA"
     }
+  }
+}
+
+vnet-config = {
+  vnet1 = {
+    name          = "alpha-cloud-qa-vnet"
+    location      = "East US"
+    rg_key        = "rg1"
+    address_space = ["10.1.0.0/16"]
+    tags = {
+      environment = "QA"
+    }
+  }
+}
+
+subnet-config = {
+  subnet1 = {
+    name             = "alpha-cloud-qa-subnet"
+    rg_key           = "rg1"
+    vnet_key         = "vnet1"
+    address_prefixes = ["10.1.1.0/24"]
+  }
+}
+
+vm-config = {
+  vm1 = {
+    name           = "alpha-cloud-qa-vm"
+    location       = "East US"
+    rg_key         = "rg1"
+    subnet_key     = "subnet1"
+    size           = "Standard_B2s"
+    admin_username = "azureuser"
+    tags = {
+      environment = "QA"
+    }
+  }
 }
 
