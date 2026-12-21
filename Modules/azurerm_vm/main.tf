@@ -55,6 +55,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
   resource_group_name             = each.value.resource_group_name
   location                        = each.value.location
   size                            = each.value.size
+  disk_controller_type            = each.value.disk_controller_type
   admin_username                  = each.value.admin_username
   disable_password_authentication = true
   network_interface_ids           = [azurerm_network_interface.nic[each.key].id]
