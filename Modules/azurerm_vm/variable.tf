@@ -5,7 +5,7 @@ variable "vms" {
     location                   = string
     resource_group_name        = string
     subnet_id                  = string
-    size                       = optional(string, "Standard_B2s")
+    size                       = optional(string, "Standard_B2ls_v2")
     admin_username             = optional(string, "azureuser")
     admin_ssh_public_key       = string
     http_source_address_prefix = optional(string, "Internet")

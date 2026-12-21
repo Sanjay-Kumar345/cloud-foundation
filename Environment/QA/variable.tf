@@ -34,7 +34,7 @@ variable "vm-config" {
     location       = string
     rg_key         = string
     subnet_key     = string
-    size           = optional(string, "Standard_B2s")
+    size           = optional(string, "Standard_B2ls_v2")
     admin_username = optional(string, "azureuser")
     tags           = optional(map(string), {})
   }))
